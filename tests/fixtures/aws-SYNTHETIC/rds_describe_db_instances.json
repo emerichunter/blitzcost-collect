@@ -35,7 +35,7 @@
   {
    "AllocatedStorage": 100,
    "AvailabilityZone": "eu-west-3a",
-   "DBInstanceClass": "db.m6g.large",
+   "DBInstanceClass": "db.m6g.xlarge",
    "DBInstanceIdentifier": "synthetic-pg-undersized",
    "DBInstanceStatus": "available",
    "DBName": "synthetic_db_BLITZ-SECRET-987654",

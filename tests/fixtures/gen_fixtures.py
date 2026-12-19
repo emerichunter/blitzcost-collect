@@ -65,7 +65,7 @@ def aws_fixture():
     d = os.path.join(HERE, "aws-SYNTHETIC")
     instances = [
         db_instance("synthetic-pg-oversized", "db.r6g.2xlarge", "postgres", "16.4", True, "gp3", 500, 12000, 500),
-        db_instance("synthetic-pg-undersized", "db.m6g.large", "postgres", "15.8", False, "gp3", 100, 3000, 125),
+        db_instance("synthetic-pg-undersized", "db.m6g.xlarge", "postgres", "15.8", False, "gp3", 100, 3000, 125),
         db_instance("synthetic-aurora-pg-writer", "db.r6g.large", "aurora-postgresql", "15.5", False, "aurora", 1, cluster="synthetic-aurora-pg"),
         db_instance("synthetic-aurora-pg-reader", "db.r6g.large", "aurora-postgresql", "15.5", False, "aurora", 1, cluster="synthetic-aurora-pg"),
         db_instance("synthetic-mysql-io1", "db.m6g.xlarge", "mysql", "8.0.36", False, "io1", 200, 12000),
