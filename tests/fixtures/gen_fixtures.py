@@ -101,12 +101,17 @@ def aws_fixture():
 
     cw = {}
 
-    def inst(i, cpu, mem, rd, wr, conn, free, rlat=(0.0008, 0.0003, 0.0002), wlat=(0.0012, 0.0004, 0.0003)):
+    MIB = 1024 ** 2
+
+    def inst(i, cpu, mem, rd, wr, conn, free, rlat=(0.0008, 0.0003, 0.0002), wlat=(0.0012, 0.0004, 0.0003),
+             rtp=(8 * 1024 ** 2, 3 * 1024 ** 2, 2 * 1024 ** 2), wtp=(6 * 1024 ** 2, 2 * 1024 ** 2, 1 * 1024 ** 2)):
         k = "AWS/RDS|%s|DBInstanceIdentifier=" + i
         cw[k % "CPUUtilization"] = s(*cpu, unit="Percent")
         cw[k % "FreeableMemory"] = s(*mem, unit="Bytes")
         cw[k % "ReadIOPS"] = s(*rd, unit="Count/Second")
         cw[k % "WriteIOPS"] = s(*wr, unit="Count/Second")
+        cw[k % "ReadThroughput"] = s(rtp[0], rtp[1], rtp[2], unit="Bytes/Second")
+        cw[k % "WriteThroughput"] = s(wtp[0], wtp[1], wtp[2], unit="Bytes/Second")
         cw[k % "DatabaseConnections"] = s(*conn, unit="Count")
         cw[k % "FreeStorageSpace"] = s(*free, unit="Bytes")
         cw[k % "ReadLatency"] = s(rlat[0], rlat[1], rlat[2], unit="Seconds")

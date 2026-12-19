@@ -287,6 +287,54 @@
   "spread": 0.0002,
   "unit": "Seconds"
  },
+ "AWS/RDS|ReadThroughput|DBInstanceIdentifier=synthetic-aurora-pg-reader": {
+  "amp": 3145728,
+  "base": 8388608,
+  "p95_delta": 0,
+  "peak": 0,
+  "spread": 2097152,
+  "unit": "Bytes/Second"
+ },
+ "AWS/RDS|ReadThroughput|DBInstanceIdentifier=synthetic-aurora-pg-writer": {
+  "amp": 3145728,
+  "base": 8388608,
+  "p95_delta": 0,
+  "peak": 0,
+  "spread": 2097152,
+  "unit": "Bytes/Second"
+ },
+ "AWS/RDS|ReadThroughput|DBInstanceIdentifier=synthetic-mysql-io1": {
+  "amp": 3145728,
+  "base": 8388608,
+  "p95_delta": 0,
+  "peak": 0,
+  "spread": 2097152,
+  "unit": "Bytes/Second"
+ },
+ "AWS/RDS|ReadThroughput|DBInstanceIdentifier=synthetic-pg-oversized": {
+  "amp": 3145728,
+  "base": 8388608,
+  "p95_delta": 0,
+  "peak": 0,
+  "spread": 2097152,
+  "unit": "Bytes/Second"
+ },
+ "AWS/RDS|ReadThroughput|DBInstanceIdentifier=synthetic-pg-undersized": {
+  "amp": 3145728,
+  "base": 8388608,
+  "p95_delta": 0,
+  "peak": 0,
+  "spread": 2097152,
+  "unit": "Bytes/Second"
+ },
+ "AWS/RDS|ReadThroughput|DBInstanceIdentifier=synthetic-pg12-legacy": {
+  "amp": 3145728,
+  "base": 8388608,
+  "p95_delta": 0,
+  "peak": 0,
+  "spread": 2097152,
+  "unit": "Bytes/Second"
+ },
  "AWS/RDS|VolumeBytesUsed|DBClusterIdentifier=synthetic-aurora-pg": {
   "amp": 0,
   "base": 858993459200,
@@ -398,5 +446,53 @@
   "peak": 0,
   "spread": 0.0003,
   "unit": "Seconds"
+ },
+ "AWS/RDS|WriteThroughput|DBInstanceIdentifier=synthetic-aurora-pg-reader": {
+  "amp": 2097152,
+  "base": 6291456,
+  "p95_delta": 0,
+  "peak": 0,
+  "spread": 1048576,
+  "unit": "Bytes/Second"
+ },
+ "AWS/RDS|WriteThroughput|DBInstanceIdentifier=synthetic-aurora-pg-writer": {
+  "amp": 2097152,
+  "base": 6291456,
+  "p95_delta": 0,
+  "peak": 0,
+  "spread": 1048576,
+  "unit": "Bytes/Second"
+ },
+ "AWS/RDS|WriteThroughput|DBInstanceIdentifier=synthetic-mysql-io1": {
+  "amp": 2097152,
+  "base": 6291456,
+  "p95_delta": 0,
+  "peak": 0,
+  "spread": 1048576,
+  "unit": "Bytes/Second"
+ },
+ "AWS/RDS|WriteThroughput|DBInstanceIdentifier=synthetic-pg-oversized": {
+  "amp": 2097152,
+  "base": 6291456,
+  "p95_delta": 0,
+  "peak": 0,
+  "spread": 1048576,
+  "unit": "Bytes/Second"
+ },
+ "AWS/RDS|WriteThroughput|DBInstanceIdentifier=synthetic-pg-undersized": {
+  "amp": 2097152,
+  "base": 6291456,
+  "p95_delta": 0,
+  "peak": 0,
+  "spread": 1048576,
+  "unit": "Bytes/Second"
+ },
+ "AWS/RDS|WriteThroughput|DBInstanceIdentifier=synthetic-pg12-legacy": {
+  "amp": 2097152,
+  "base": 6291456,
+  "p95_delta": 0,
+  "peak": 0,
+  "spread": 1048576,
+  "unit": "Bytes/Second"
  }
 }

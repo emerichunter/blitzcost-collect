@@ -217,7 +217,7 @@ collect_aws() {
     printf '{\n"_meta": {"family":"metrics","namespace":"AWS/RDS","period_seconds":3600,"window_days":%s,"start":"%s","end":"%s",\n' "$DAYS" "$START" "$END"
     printf ' "aggregation":"computed by the aws CLI (JMESPath avg/min/max/sum over hourly datapoints); no raw datapoint is stored",\n'
     printf ' "p95_method":"p95_worst_hour = maximum over the window of the hourly CloudWatch p95 (conservative: never below the true window p95)",\n'
-    printf ' "units":{"CPUUtilization":"Percent","FreeableMemory":"Bytes","ReadIOPS":"Count/Second","WriteIOPS":"Count/Second","DatabaseConnections":"Count","FreeStorageSpace":"Bytes","ReadLatency":"Seconds","WriteLatency":"Seconds","ReplicaLag":"Seconds","VolumeReadIOPs":"Count (billed I/O per period)","VolumeWriteIOPs":"Count (billed I/O per period)","VolumeBytesUsed":"Bytes"}},\n'
+    printf ' "units":{"CPUUtilization":"Percent","FreeableMemory":"Bytes","ReadIOPS":"Count/Second","WriteIOPS":"Count/Second","ReadThroughput":"Bytes/Second","WriteThroughput":"Bytes/Second","DatabaseConnections":"Count","FreeStorageSpace":"Bytes","ReadLatency":"Seconds","WriteLatency":"Seconds","ReplicaLag":"Seconds","VolumeReadIOPs":"Count (billed I/O per period)","VolumeWriteIOPs":"Count (billed I/O per period)","VolumeBytesUsed":"Bytes"}},\n'
     printf '"instances": ['
     first_inst=1
     for id in $ids; do
@@ -226,7 +226,7 @@ collect_aws() {
       first_inst=0
       printf '\n {"id":"%s","metrics":{' "$id"
       first_met=1
-      for metric in CPUUtilization FreeableMemory ReadIOPS WriteIOPS DatabaseConnections FreeStorageSpace ReadLatency WriteLatency ReplicaLag; do
+      for metric in CPUUtilization FreeableMemory ReadIOPS WriteIOPS ReadThroughput WriteThroughput DatabaseConnections FreeStorageSpace ReadLatency WriteLatency ReplicaLag; do
         (( first_met )) || printf ','
         first_met=0
         printf '\n  "%s":{"stats":%s' "$metric" "$(cw_stats DBInstanceIdentifier "$id" "$metric")"
