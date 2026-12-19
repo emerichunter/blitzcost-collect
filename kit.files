@@ -1,0 +1,7 @@
+cost_collect.sh
+README.md
+LICENSE
+docs/INVENTORY-FORMAT.md
+docs/VALIDATION.md
+docs/COVERAGE.md
+docs/iam-readonly-policy.json
