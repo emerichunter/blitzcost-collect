@@ -1,0 +1,402 @@
+{
+ "AWS/RDS|CPUUtilization|DBInstanceIdentifier=synthetic-aurora-pg-reader": {
+  "amp": 10,
+  "base": 30,
+  "p95_delta": 6,
+  "peak": 8,
+  "spread": 5,
+  "unit": "Percent"
+ },
+ "AWS/RDS|CPUUtilization|DBInstanceIdentifier=synthetic-aurora-pg-writer": {
+  "amp": 12,
+  "base": 38,
+  "p95_delta": 8,
+  "peak": 10,
+  "spread": 6,
+  "unit": "Percent"
+ },
+ "AWS/RDS|CPUUtilization|DBInstanceIdentifier=synthetic-mysql-io1": {
+  "amp": 10,
+  "base": 40,
+  "p95_delta": 5,
+  "peak": 0,
+  "spread": 5,
+  "unit": "Percent"
+ },
+ "AWS/RDS|CPUUtilization|DBInstanceIdentifier=synthetic-pg-oversized": {
+  "amp": 4,
+  "base": 8,
+  "p95_delta": 6,
+  "peak": 10,
+  "spread": 3,
+  "unit": "Percent"
+ },
+ "AWS/RDS|CPUUtilization|DBInstanceIdentifier=synthetic-pg-undersized": {
+  "amp": 18,
+  "base": 62,
+  "p95_delta": 8,
+  "peak": 12,
+  "spread": 8,
+  "unit": "Percent"
+ },
+ "AWS/RDS|CPUUtilization|DBInstanceIdentifier=synthetic-pg12-legacy": {
+  "amp": 6,
+  "base": 20,
+  "p95_delta": 6,
+  "peak": 6,
+  "spread": 4,
+  "unit": "Percent"
+ },
+ "AWS/RDS|DatabaseConnections|DBInstanceIdentifier=synthetic-aurora-pg-reader": {
+  "amp": 20,
+  "base": 60,
+  "p95_delta": 0,
+  "peak": 20,
+  "spread": 10,
+  "unit": "Count"
+ },
+ "AWS/RDS|DatabaseConnections|DBInstanceIdentifier=synthetic-aurora-pg-writer": {
+  "amp": 40,
+  "base": 120,
+  "p95_delta": 0,
+  "peak": 30,
+  "spread": 20,
+  "unit": "Count"
+ },
+ "AWS/RDS|DatabaseConnections|DBInstanceIdentifier=synthetic-mysql-io1": {
+  "amp": 20,
+  "base": 80,
+  "p95_delta": 0,
+  "peak": 10,
+  "spread": 10,
+  "unit": "Count"
+ },
+ "AWS/RDS|DatabaseConnections|DBInstanceIdentifier=synthetic-pg-oversized": {
+  "amp": 15,
+  "base": 45,
+  "p95_delta": 0,
+  "peak": 25,
+  "spread": 10,
+  "unit": "Count"
+ },
+ "AWS/RDS|DatabaseConnections|DBInstanceIdentifier=synthetic-pg-undersized": {
+  "amp": 40,
+  "base": 150,
+  "p95_delta": 0,
+  "peak": 30,
+  "spread": 20,
+  "unit": "Count"
+ },
+ "AWS/RDS|DatabaseConnections|DBInstanceIdentifier=synthetic-pg12-legacy": {
+  "amp": 8,
+  "base": 25,
+  "p95_delta": 0,
+  "peak": 5,
+  "spread": 5,
+  "unit": "Count"
+ },
+ "AWS/RDS|FreeStorageSpace|DBInstanceIdentifier=synthetic-aurora-pg-reader": {
+  "amp": 0,
+  "base": 0,
+  "p95_delta": 0,
+  "peak": 0,
+  "spread": 0,
+  "unit": "Bytes"
+ },
+ "AWS/RDS|FreeStorageSpace|DBInstanceIdentifier=synthetic-aurora-pg-writer": {
+  "amp": 0,
+  "base": 0,
+  "p95_delta": 0,
+  "peak": 0,
+  "spread": 0,
+  "unit": "Bytes"
+ },
+ "AWS/RDS|FreeStorageSpace|DBInstanceIdentifier=synthetic-mysql-io1": {
+  "amp": 0,
+  "base": 128849018880,
+  "p95_delta": 0,
+  "peak": 0,
+  "spread": 2147483648,
+  "unit": "Bytes"
+ },
+ "AWS/RDS|FreeStorageSpace|DBInstanceIdentifier=synthetic-pg-oversized": {
+  "amp": 0,
+  "base": 354334801920,
+  "p95_delta": 0,
+  "peak": 0,
+  "spread": 2147483648,
+  "unit": "Bytes"
+ },
+ "AWS/RDS|FreeStorageSpace|DBInstanceIdentifier=synthetic-pg-undersized": {
+  "amp": 0,
+  "base": 64424509440,
+  "p95_delta": 0,
+  "peak": 0,
+  "spread": 2147483648,
+  "unit": "Bytes"
+ },
+ "AWS/RDS|FreeStorageSpace|DBInstanceIdentifier=synthetic-pg12-legacy": {
+  "amp": 0,
+  "base": 59055800320,
+  "p95_delta": 0,
+  "peak": 0,
+  "spread": 1073741824,
+  "unit": "Bytes"
+ },
+ "AWS/RDS|FreeableMemory|DBInstanceIdentifier=synthetic-aurora-pg-reader": {
+  "amp": 1073741824,
+  "base": 9663676416,
+  "p95_delta": 0,
+  "peak": 0,
+  "spread": 1073741824,
+  "unit": "Bytes"
+ },
+ "AWS/RDS|FreeableMemory|DBInstanceIdentifier=synthetic-aurora-pg-writer": {
+  "amp": 1073741824,
+  "base": 9663676416,
+  "p95_delta": 0,
+  "peak": 0,
+  "spread": 1073741824,
+  "unit": "Bytes"
+ },
+ "AWS/RDS|FreeableMemory|DBInstanceIdentifier=synthetic-mysql-io1": {
+  "amp": 1073741824,
+  "base": 6442450944,
+  "p95_delta": 0,
+  "peak": 0,
+  "spread": 1073741824,
+  "unit": "Bytes"
+ },
+ "AWS/RDS|FreeableMemory|DBInstanceIdentifier=synthetic-pg-oversized": {
+  "amp": 4294967296,
+  "base": 49392123904,
+  "p95_delta": 0,
+  "peak": 0,
+  "spread": 2147483648,
+  "unit": "Bytes"
+ },
+ "AWS/RDS|FreeableMemory|DBInstanceIdentifier=synthetic-pg-undersized": {
+  "amp": 429496729,
+  "base": 1395864371,
+  "p95_delta": 0,
+  "peak": 0,
+  "spread": 429496729,
+  "unit": "Bytes"
+ },
+ "AWS/RDS|FreeableMemory|DBInstanceIdentifier=synthetic-pg12-legacy": {
+  "amp": 536870912,
+  "base": 3758096384,
+  "p95_delta": 0,
+  "peak": 0,
+  "spread": 322122547,
+  "unit": "Bytes"
+ },
+ "AWS/RDS|ReadIOPS|DBInstanceIdentifier=synthetic-aurora-pg-reader": {
+  "amp": 600,
+  "base": 2000,
+  "p95_delta": 150,
+  "peak": 300,
+  "spread": 200,
+  "unit": "Count/Second"
+ },
+ "AWS/RDS|ReadIOPS|DBInstanceIdentifier=synthetic-aurora-pg-writer": {
+  "amp": 800,
+  "base": 2400,
+  "p95_delta": 200,
+  "peak": 400,
+  "spread": 300,
+  "unit": "Count/Second"
+ },
+ "AWS/RDS|ReadIOPS|DBInstanceIdentifier=synthetic-mysql-io1": {
+  "amp": 150,
+  "base": 300,
+  "p95_delta": 60,
+  "peak": 150,
+  "spread": 60,
+  "unit": "Count/Second"
+ },
+ "AWS/RDS|ReadIOPS|DBInstanceIdentifier=synthetic-pg-oversized": {
+  "amp": 60,
+  "base": 120,
+  "p95_delta": 40,
+  "peak": 100,
+  "spread": 30,
+  "unit": "Count/Second"
+ },
+ "AWS/RDS|ReadIOPS|DBInstanceIdentifier=synthetic-pg-undersized": {
+  "amp": 300,
+  "base": 900,
+  "p95_delta": 80,
+  "peak": 200,
+  "spread": 100,
+  "unit": "Count/Second"
+ },
+ "AWS/RDS|ReadIOPS|DBInstanceIdentifier=synthetic-pg12-legacy": {
+  "amp": 30,
+  "base": 80,
+  "p95_delta": 15,
+  "peak": 20,
+  "spread": 20,
+  "unit": "Count/Second"
+ },
+ "AWS/RDS|ReadLatency|DBInstanceIdentifier=synthetic-aurora-pg-reader": {
+  "amp": 0.0003,
+  "base": 0.0008,
+  "p95_delta": 0,
+  "peak": 0,
+  "spread": 0.0002,
+  "unit": "Seconds"
+ },
+ "AWS/RDS|ReadLatency|DBInstanceIdentifier=synthetic-aurora-pg-writer": {
+  "amp": 0.0003,
+  "base": 0.0008,
+  "p95_delta": 0,
+  "peak": 0,
+  "spread": 0.0002,
+  "unit": "Seconds"
+ },
+ "AWS/RDS|ReadLatency|DBInstanceIdentifier=synthetic-mysql-io1": {
+  "amp": 0.0003,
+  "base": 0.0008,
+  "p95_delta": 0,
+  "peak": 0,
+  "spread": 0.0002,
+  "unit": "Seconds"
+ },
+ "AWS/RDS|ReadLatency|DBInstanceIdentifier=synthetic-pg-oversized": {
+  "amp": 0.0003,
+  "base": 0.0008,
+  "p95_delta": 0,
+  "peak": 0,
+  "spread": 0.0002,
+  "unit": "Seconds"
+ },
+ "AWS/RDS|ReadLatency|DBInstanceIdentifier=synthetic-pg-undersized": {
+  "amp": 0.0003,
+  "base": 0.0008,
+  "p95_delta": 0,
+  "peak": 0,
+  "spread": 0.0002,
+  "unit": "Seconds"
+ },
+ "AWS/RDS|ReadLatency|DBInstanceIdentifier=synthetic-pg12-legacy": {
+  "amp": 0.0003,
+  "base": 0.0008,
+  "p95_delta": 0,
+  "peak": 0,
+  "spread": 0.0002,
+  "unit": "Seconds"
+ },
+ "AWS/RDS|VolumeBytesUsed|DBClusterIdentifier=synthetic-aurora-pg": {
+  "amp": 0,
+  "base": 858993459200,
+  "p95_delta": 0,
+  "peak": 0,
+  "spread": 0,
+  "unit": "Bytes"
+ },
+ "AWS/RDS|VolumeReadIOPs|DBClusterIdentifier=synthetic-aurora-pg": {
+  "sum_per_hour": 2200000.0,
+  "unit": "Count"
+ },
+ "AWS/RDS|VolumeWriteIOPs|DBClusterIdentifier=synthetic-aurora-pg": {
+  "sum_per_hour": 800000.0,
+  "unit": "Count"
+ },
+ "AWS/RDS|WriteIOPS|DBInstanceIdentifier=synthetic-aurora-pg-reader": {
+  "amp": 5,
+  "base": 10,
+  "p95_delta": 3,
+  "peak": 5,
+  "spread": 2,
+  "unit": "Count/Second"
+ },
+ "AWS/RDS|WriteIOPS|DBInstanceIdentifier=synthetic-aurora-pg-writer": {
+  "amp": 300,
+  "base": 900,
+  "p95_delta": 100,
+  "peak": 150,
+  "spread": 100,
+  "unit": "Count/Second"
+ },
+ "AWS/RDS|WriteIOPS|DBInstanceIdentifier=synthetic-mysql-io1": {
+  "amp": 100,
+  "base": 250,
+  "p95_delta": 40,
+  "peak": 100,
+  "spread": 50,
+  "unit": "Count/Second"
+ },
+ "AWS/RDS|WriteIOPS|DBInstanceIdentifier=synthetic-pg-oversized": {
+  "amp": 80,
+  "base": 200,
+  "p95_delta": 50,
+  "peak": 150,
+  "spread": 40,
+  "unit": "Count/Second"
+ },
+ "AWS/RDS|WriteIOPS|DBInstanceIdentifier=synthetic-pg-undersized": {
+  "amp": 200,
+  "base": 700,
+  "p95_delta": 60,
+  "peak": 150,
+  "spread": 100,
+  "unit": "Count/Second"
+ },
+ "AWS/RDS|WriteIOPS|DBInstanceIdentifier=synthetic-pg12-legacy": {
+  "amp": 25,
+  "base": 60,
+  "p95_delta": 10,
+  "peak": 15,
+  "spread": 15,
+  "unit": "Count/Second"
+ },
+ "AWS/RDS|WriteLatency|DBInstanceIdentifier=synthetic-aurora-pg-reader": {
+  "amp": 0.0004,
+  "base": 0.0012,
+  "p95_delta": 0,
+  "peak": 0,
+  "spread": 0.0003,
+  "unit": "Seconds"
+ },
+ "AWS/RDS|WriteLatency|DBInstanceIdentifier=synthetic-aurora-pg-writer": {
+  "amp": 0.0004,
+  "base": 0.0012,
+  "p95_delta": 0,
+  "peak": 0,
+  "spread": 0.0003,
+  "unit": "Seconds"
+ },
+ "AWS/RDS|WriteLatency|DBInstanceIdentifier=synthetic-mysql-io1": {
+  "amp": 0.0004,
+  "base": 0.0012,
+  "p95_delta": 0,
+  "peak": 0,
+  "spread": 0.0003,
+  "unit": "Seconds"
+ },
+ "AWS/RDS|WriteLatency|DBInstanceIdentifier=synthetic-pg-oversized": {
+  "amp": 0.0004,
+  "base": 0.0012,
+  "p95_delta": 0,
+  "peak": 0,
+  "spread": 0.0003,
+  "unit": "Seconds"
+ },
+ "AWS/RDS|WriteLatency|DBInstanceIdentifier=synthetic-pg-undersized": {
+  "amp": 0.0004,
+  "base": 0.0012,
+  "p95_delta": 0,
+  "peak": 0,
+  "spread": 0.0003,
+  "unit": "Seconds"
+ },
+ "AWS/RDS|WriteLatency|DBInstanceIdentifier=synthetic-pg12-legacy": {
+  "amp": 0.0004,
+  "base": 0.0012,
+  "p95_delta": 0,
+  "peak": 0,
+  "spread": 0.0003,
+  "unit": "Seconds"
+ }
+}

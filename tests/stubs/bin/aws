@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Fake aws CLI (fixtures only) - see ../stub_aws.py
+exec python3 "$(dirname "${BASH_SOURCE[0]}")/../stub_aws.py" "$@"

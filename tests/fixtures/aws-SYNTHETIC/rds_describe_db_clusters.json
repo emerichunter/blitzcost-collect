@@ -1,0 +1,32 @@
+{
+ "DBClusters": [
+  {
+   "AllocatedStorage": 1,
+   "DBClusterIdentifier": "synthetic-aurora-pg",
+   "DBClusterMembers": [
+    {
+     "DBInstanceIdentifier": "synthetic-aurora-pg-writer",
+     "IsClusterWriter": true
+    },
+    {
+     "DBInstanceIdentifier": "synthetic-aurora-pg-reader",
+     "IsClusterWriter": false
+    }
+   ],
+   "Endpoint": "synthetic-aurora-pg.cluster-synthetic.eu-west-3.rds.amazonaws.com",
+   "Engine": "aurora-postgresql",
+   "EngineLifecycleSupport": "open-source-rds-extended-support",
+   "EngineVersion": "15.5",
+   "MasterUsername": "BLITZ-SECRET-987654",
+   "MultiAZ": true,
+   "Status": "available",
+   "StorageType": "aurora",
+   "TagList": [
+    {
+     "Key": "owner",
+     "Value": "BLITZ-SECRET-987654"
+    }
+   ]
+  }
+ ]
+}

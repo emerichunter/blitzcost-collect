@@ -1,0 +1,2 @@
+synthetic-pg-main-1   postgres   300m   2900Mi
+synthetic-pg-main-2   postgres   4100m  7600Mi

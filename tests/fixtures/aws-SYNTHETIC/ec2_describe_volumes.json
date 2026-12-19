@@ -1,0 +1,26 @@
+{
+ "Volumes": [
+  {
+   "Attachments": [
+    {
+     "Device": "/dev/xvda",
+     "InstanceId": "i-0synthetic00000001"
+    }
+   ],
+   "AvailabilityZone": "eu-west-3a",
+   "Iops": 3000,
+   "KmsKeyId": "BLITZ-SECRET-987654",
+   "Size": 100,
+   "State": "in-use",
+   "Tags": [
+    {
+     "Key": "owner",
+     "Value": "BLITZ-SECRET-987654"
+    }
+   ],
+   "Throughput": 125,
+   "VolumeId": "vol-0synthetic0000001",
+   "VolumeType": "gp3"
+  }
+ ]
+}

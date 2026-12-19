@@ -1,0 +1,191 @@
+{
+ "DBInstances": [
+  {
+   "AllocatedStorage": 500,
+   "AvailabilityZone": "eu-west-3a",
+   "DBInstanceClass": "db.r6g.2xlarge",
+   "DBInstanceIdentifier": "synthetic-pg-oversized",
+   "DBInstanceStatus": "available",
+   "DBName": "synthetic_db_BLITZ-SECRET-987654",
+   "Endpoint": {
+    "Address": "synthetic-pg-oversized.synthetic.eu-west-3.rds.amazonaws.com",
+    "Port": 5432
+   },
+   "Engine": "postgres",
+   "EngineLifecycleSupport": "open-source-rds-extended-support",
+   "EngineVersion": "16.4",
+   "Iops": 12000,
+   "KmsKeyId": "arn:aws:kms:eu-west-3:000000000000:key/BLITZ-SECRET-987654",
+   "MasterUsername": "BLITZ-SECRET-987654",
+   "MultiAZ": true,
+   "StorageEncrypted": true,
+   "StorageThroughput": 500,
+   "StorageType": "gp3",
+   "TagList": [
+    {
+     "Key": "owner",
+     "Value": "BLITZ-SECRET-987654"
+    },
+    {
+     "Key": "env",
+     "Value": "synthetic"
+    }
+   ]
+  },
+  {
+   "AllocatedStorage": 100,
+   "AvailabilityZone": "eu-west-3a",
+   "DBInstanceClass": "db.m6g.large",
+   "DBInstanceIdentifier": "synthetic-pg-undersized",
+   "DBInstanceStatus": "available",
+   "DBName": "synthetic_db_BLITZ-SECRET-987654",
+   "Endpoint": {
+    "Address": "synthetic-pg-undersized.synthetic.eu-west-3.rds.amazonaws.com",
+    "Port": 5432
+   },
+   "Engine": "postgres",
+   "EngineLifecycleSupport": "open-source-rds-extended-support",
+   "EngineVersion": "15.8",
+   "Iops": 3000,
+   "KmsKeyId": "arn:aws:kms:eu-west-3:000000000000:key/BLITZ-SECRET-987654",
+   "MasterUsername": "BLITZ-SECRET-987654",
+   "MultiAZ": false,
+   "StorageEncrypted": true,
+   "StorageThroughput": 125,
+   "StorageType": "gp3",
+   "TagList": [
+    {
+     "Key": "owner",
+     "Value": "BLITZ-SECRET-987654"
+    },
+    {
+     "Key": "env",
+     "Value": "synthetic"
+    }
+   ]
+  },
+  {
+   "AllocatedStorage": 1,
+   "AvailabilityZone": "eu-west-3a",
+   "DBClusterIdentifier": "synthetic-aurora-pg",
+   "DBInstanceClass": "db.r6g.large",
+   "DBInstanceIdentifier": "synthetic-aurora-pg-writer",
+   "DBInstanceStatus": "available",
+   "DBName": "synthetic_db_BLITZ-SECRET-987654",
+   "Endpoint": {
+    "Address": "synthetic-aurora-pg-writer.synthetic.eu-west-3.rds.amazonaws.com",
+    "Port": 5432
+   },
+   "Engine": "aurora-postgresql",
+   "EngineLifecycleSupport": "open-source-rds-extended-support",
+   "EngineVersion": "15.5",
+   "KmsKeyId": "arn:aws:kms:eu-west-3:000000000000:key/BLITZ-SECRET-987654",
+   "MasterUsername": "BLITZ-SECRET-987654",
+   "MultiAZ": false,
+   "StorageEncrypted": true,
+   "StorageType": "aurora",
+   "TagList": [
+    {
+     "Key": "owner",
+     "Value": "BLITZ-SECRET-987654"
+    },
+    {
+     "Key": "env",
+     "Value": "synthetic"
+    }
+   ]
+  },
+  {
+   "AllocatedStorage": 1,
+   "AvailabilityZone": "eu-west-3a",
+   "DBClusterIdentifier": "synthetic-aurora-pg",
+   "DBInstanceClass": "db.r6g.large",
+   "DBInstanceIdentifier": "synthetic-aurora-pg-reader",
+   "DBInstanceStatus": "available",
+   "DBName": "synthetic_db_BLITZ-SECRET-987654",
+   "Endpoint": {
+    "Address": "synthetic-aurora-pg-reader.synthetic.eu-west-3.rds.amazonaws.com",
+    "Port": 5432
+   },
+   "Engine": "aurora-postgresql",
+   "EngineLifecycleSupport": "open-source-rds-extended-support",
+   "EngineVersion": "15.5",
+   "KmsKeyId": "arn:aws:kms:eu-west-3:000000000000:key/BLITZ-SECRET-987654",
+   "MasterUsername": "BLITZ-SECRET-987654",
+   "MultiAZ": false,
+   "StorageEncrypted": true,
+   "StorageType": "aurora",
+   "TagList": [
+    {
+     "Key": "owner",
+     "Value": "BLITZ-SECRET-987654"
+    },
+    {
+     "Key": "env",
+     "Value": "synthetic"
+    }
+   ]
+  },
+  {
+   "AllocatedStorage": 200,
+   "AvailabilityZone": "eu-west-3a",
+   "DBInstanceClass": "db.m6g.xlarge",
+   "DBInstanceIdentifier": "synthetic-mysql-io1",
+   "DBInstanceStatus": "available",
+   "DBName": "synthetic_db_BLITZ-SECRET-987654",
+   "Endpoint": {
+    "Address": "synthetic-mysql-io1.synthetic.eu-west-3.rds.amazonaws.com",
+    "Port": 5432
+   },
+   "Engine": "mysql",
+   "EngineLifecycleSupport": "open-source-rds-extended-support",
+   "EngineVersion": "8.0.36",
+   "Iops": 12000,
+   "KmsKeyId": "arn:aws:kms:eu-west-3:000000000000:key/BLITZ-SECRET-987654",
+   "MasterUsername": "BLITZ-SECRET-987654",
+   "MultiAZ": false,
+   "StorageEncrypted": true,
+   "StorageType": "io1",
+   "TagList": [
+    {
+     "Key": "owner",
+     "Value": "BLITZ-SECRET-987654"
+    },
+    {
+     "Key": "env",
+     "Value": "synthetic"
+    }
+   ]
+  },
+  {
+   "AllocatedStorage": 100,
+   "AvailabilityZone": "eu-west-3a",
+   "DBInstanceClass": "db.t3.large",
+   "DBInstanceIdentifier": "synthetic-pg12-legacy",
+   "DBInstanceStatus": "available",
+   "DBName": "synthetic_db_BLITZ-SECRET-987654",
+   "Endpoint": {
+    "Address": "synthetic-pg12-legacy.synthetic.eu-west-3.rds.amazonaws.com",
+    "Port": 5432
+   },
+   "Engine": "postgres",
+   "EngineLifecycleSupport": "open-source-rds-extended-support",
+   "EngineVersion": "12.19",
+   "KmsKeyId": "arn:aws:kms:eu-west-3:000000000000:key/BLITZ-SECRET-987654",
+   "MasterUsername": "BLITZ-SECRET-987654",
+   "MultiAZ": false,
+   "StorageEncrypted": true,
+   "StorageType": "gp2",
+   "TagList": [
+    {
+     "Key": "owner",
+     "Value": "BLITZ-SECRET-987654"
+    },
+    {
+     "Key": "env",
+     "Value": "synthetic"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,2 @@
+synthetic-node-idle   640m   8%    6100Mi   20%
+synthetic-node-busy   5600m  70%   24500Mi  81%

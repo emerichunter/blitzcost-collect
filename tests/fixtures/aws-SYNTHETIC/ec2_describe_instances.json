@@ -1,0 +1,28 @@
+{
+ "Reservations": [
+  {
+   "Instances": [
+    {
+     "Architecture": "x86_64",
+     "InstanceId": "i-0synthetic00000001",
+     "InstanceType": "m5.large",
+     "KeyName": "BLITZ-SECRET-987654",
+     "Placement": {
+      "AvailabilityZone": "eu-west-3a"
+     },
+     "PlatformDetails": "Linux/UNIX",
+     "PrivateIpAddress": "10.0.0.1",
+     "State": {
+      "Name": "running"
+     },
+     "Tags": [
+      {
+       "Key": "owner",
+       "Value": "BLITZ-SECRET-987654"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
