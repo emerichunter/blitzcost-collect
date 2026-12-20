@@ -1,0 +1,10 @@
+{
+ "_meta": {"family":"tool_probe","kit":"blitzcost-collect","kit_version":"1.0","tier":"T4","collected_at":"2026-12-19T12:00:00Z","hostname":"synthetic-oltp-host"},
+ "vmstat":{"_available":true,"_source":"command -v vmstat"},
+ "iostat":{"_available":true,"_source":"command -v iostat"},
+ "mpstat":{"_available":true,"_source":"command -v mpstat"},
+ "free":{"_available":true,"_source":"command -v free"},
+ "numactl":{"_available":false,"_reason":"not installed"},
+ "sar":{"_available":false,"_available_sysstat":true,"_reason":"installed but daemon off (sadc not running, no sa data)"},
+ "os_release":{"_available":true,"_source":"/etc/os-release"}
+}

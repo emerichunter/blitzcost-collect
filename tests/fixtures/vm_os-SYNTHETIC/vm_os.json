@@ -1,0 +1,16 @@
+{
+ "_meta": {"family":"vm_os","kit":"blitzcost-collect","kit_version":"1.0","tier":"T4","collected_at":"2026-12-19T12:00:00Z","hostname":"synthetic-oltp-host","data_device":"nvme0n1"},
+ "ram": {"total_bytes":34359738368,"used_bytes":28990144512,"available_bytes":5369593856,"source":"free -b"},
+ "cpu": {"count":8,"load_1":2.3,"load_5":1.8,"load_15":1.5,"model":"Intel(R) Xeon(R) Platinum 8375C CPU @ 2.90GHz","governor":"powersave","source":"nproc + /proc/loadavg + lscpu"},
+ "disk": [{"device":"nvme0n1","r_s":1250,"w_s":3800,"await":0.45,"pct_util":18.3,"source":"iostat -dx 1 1"}],
+ "os": {"name":"Ubuntu","version_id":"22.04","kernel":"5.15.0-105-generic"},
+ "kernel": {
+  "io_uring_disabled":2,
+  "thp":{"enabled":"always","defrag":"always"},
+  "vm":{"swappiness":60,"dirty_ratio":20,"dirty_background_ratio":10,"overcommit_memory":0,"zone_reclaim_mode":0,"max_map_count":65530},
+  "fs":{"aio_max_nr":65536},
+  "hugepages":{"total":0,"free":0,"source":"/proc/meminfo"},
+  "readahead":1024,
+  "io_scheduler":"mq-deadline"
+ }
+}
