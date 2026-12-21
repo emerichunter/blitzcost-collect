@@ -1,3 +1,5 @@
+> **Positioning** : database-layer cost audit — rightsizing informed by query patterns and schema health, not just CloudWatch graphs. We recommend; the client executes. See [blitz-plan/docs/POSITIONING.md](../blitz-plan/docs/POSITIONING.md).
+
 # blitzcost-collect (public, MIT)
 
 Collecteur **zero-knowledge** de l'offre T4 « Cost/ROI » de la famille Blitz : il produit un
