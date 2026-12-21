@@ -93,12 +93,16 @@ if grep -Eiq 'secret|configmap|(^| )env|annotations|volumes' "$WORK/k8s.calls"; 
 
 # --- 3. read-only ---------------------------------------------------------------------
 section "3. read-only: only describe-* / get-* / top calls"
-if grep -Ev -- '(describe-db-instances|describe-db-clusters|describe-instances|describe-volumes|get-metric-statistics|^--version)' "$WORK/aws.calls" | grep -q .; then
+if grep -Ev -- '(describe-db-instances|describe-db-clusters|describe-instances|describe-volumes|describe-security-groups|get-metric-statistics|^--version)' "$WORK/aws.calls" | grep -q .; then
   bad "aws: a non read-only or unexpected call was issued"; else ok "aws: $(wc -l < "$WORK/aws.calls" | tr -d ' ') calls, all read-only"; fi
 if grep -Ev '^(get |top |version|config current-context)' "$WORK/k8s.calls" | grep -q .; then
   bad "kubectl: a non read-only call was issued"; else ok "kubectl: $(wc -l < "$WORK/k8s.calls" | tr -d ' ') calls, all get/top/version/config-current-context"; fi
 check "aws: describe-instances/describe-volumes NOT called without --with-ec2" \
-  bash -c "! grep -Eq 'ec2 describe' '$WORK/aws-noec2.calls'"
+  bash -c "! grep -Eq 'ec2 describe-(instances|volumes)' '$WORK/aws-noec2.calls'"
+check "aws: os_security.json is a measured managed family (self declared absent)" \
+  python3 -c 'import json,sys,glob; d=json.load(open(glob.glob(sys.argv[1]+"/os_security.json")[0])); sys.exit(0 if d["managed"].get("_present") is True and d["self"].get("_present") is False else 1)' "$(bundle_of aws)"
+check "aws: a vulnerable fixture instance is measured (publicly_accessible + world cidr reach the bundle)" \
+  bash -c "grep -q '\\\"publicly_accessible\\\": true' '$(bundle_of aws)/os_security.json' && grep -q '0.0.0.0/0' '$(bundle_of aws)/os_security.json'"
 
 # --- 4. the verifier must FAIL on corrupted bundles ---------------------------------------
 section "4. the shared verifier FAILS on corrupted bundles (R5)"

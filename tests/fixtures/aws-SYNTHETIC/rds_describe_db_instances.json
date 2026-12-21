@@ -5,6 +5,10 @@
    "AvailabilityZone": "eu-west-3a",
    "DBInstanceClass": "db.r6g.2xlarge",
    "DBInstanceIdentifier": "synthetic-pg-oversized",
+   "PubliclyAccessible": true,
+   "VpcSecurityGroups": [
+    {"VpcSecurityGroupId": "sg-0aaa1111aaaa11111", "Status": "active"}
+   ],
    "DBInstanceStatus": "available",
    "DBName": "synthetic_db_BLITZ-SECRET-987654",
    "Endpoint": {
@@ -37,6 +41,10 @@
    "AvailabilityZone": "eu-west-3a",
    "DBInstanceClass": "db.m6g.xlarge",
    "DBInstanceIdentifier": "synthetic-pg-undersized",
+   "PubliclyAccessible": false,
+   "VpcSecurityGroups": [
+    {"VpcSecurityGroupId": "sg-0bbb2222bbbb22222", "Status": "active"}
+   ],
    "DBInstanceStatus": "available",
    "DBName": "synthetic_db_BLITZ-SECRET-987654",
    "Endpoint": {
@@ -70,6 +78,10 @@
    "DBClusterIdentifier": "synthetic-aurora-pg",
    "DBInstanceClass": "db.r6g.large",
    "DBInstanceIdentifier": "synthetic-aurora-pg-writer",
+   "PubliclyAccessible": false,
+   "VpcSecurityGroups": [
+    {"VpcSecurityGroupId": "sg-0ccc3333cccc33333", "Status": "active"}
+   ],
    "DBInstanceStatus": "available",
    "DBName": "synthetic_db_BLITZ-SECRET-987654",
    "Endpoint": {
@@ -101,6 +113,10 @@
    "DBClusterIdentifier": "synthetic-aurora-pg",
    "DBInstanceClass": "db.r6g.large",
    "DBInstanceIdentifier": "synthetic-aurora-pg-reader",
+   "PubliclyAccessible": false,
+   "VpcSecurityGroups": [
+    {"VpcSecurityGroupId": "sg-0ccc3333cccc33333", "Status": "active"}
+   ],
    "DBInstanceStatus": "available",
    "DBName": "synthetic_db_BLITZ-SECRET-987654",
    "Endpoint": {
@@ -131,6 +147,10 @@
    "AvailabilityZone": "eu-west-3a",
    "DBInstanceClass": "db.m6g.xlarge",
    "DBInstanceIdentifier": "synthetic-mysql-io1",
+   "PubliclyAccessible": true,
+   "VpcSecurityGroups": [
+    {"VpcSecurityGroupId": "sg-0ddd4444dddd44444", "Status": "active"}
+   ],
    "DBInstanceStatus": "available",
    "DBName": "synthetic_db_BLITZ-SECRET-987654",
    "Endpoint": {
@@ -162,6 +182,10 @@
    "AvailabilityZone": "eu-west-3a",
    "DBInstanceClass": "db.t3.large",
    "DBInstanceIdentifier": "synthetic-pg12-legacy",
+   "PubliclyAccessible": false,
+   "VpcSecurityGroups": [
+    {"VpcSecurityGroupId": "sg-0eee5555eeee55555", "Status": "active"}
+   ],
    "DBInstanceStatus": "available",
    "DBName": "synthetic_db_BLITZ-SECRET-987654",
    "Endpoint": {

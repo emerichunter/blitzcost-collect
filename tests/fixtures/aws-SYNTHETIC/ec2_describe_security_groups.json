@@ -1,0 +1,86 @@
+{
+ "SecurityGroups": [
+  {
+   "Description": "synthetic open group (world on the DB port)",
+   "GroupId": "sg-0aaa1111aaaa11111",
+   "GroupName": "synthetic-open-sg",
+   "IpPermissions": [
+    {
+     "FromPort": 5432,
+     "IpProtocol": "tcp",
+     "IpRanges": [{"CidrIp": "0.0.0.0/0"}],
+     "Ipv6Ranges": [{"CidrIpv6": "::/0"}],
+     "ToPort": 5432
+    },
+    {
+     "FromPort": 22,
+     "IpProtocol": "tcp",
+     "IpRanges": [{"CidrIp": "10.1.0.0/16"}],
+     "Ipv6Ranges": [],
+     "ToPort": 22
+    }
+   ],
+   "OwnerId": "000000000000"
+  },
+  {
+   "Description": "synthetic restricted group (VPC only)",
+   "GroupId": "sg-0bbb2222bbbb22222",
+   "GroupName": "synthetic-restricted-sg",
+   "IpPermissions": [
+    {
+     "FromPort": 5432,
+     "IpProtocol": "tcp",
+     "IpRanges": [{"CidrIp": "10.1.0.0/16"}],
+     "Ipv6Ranges": [],
+     "ToPort": 5432
+    }
+   ],
+   "OwnerId": "000000000000"
+  },
+  {
+   "Description": "synthetic aurora group (VPC only)",
+   "GroupId": "sg-0ccc3333cccc33333",
+   "GroupName": "synthetic-aurora-sg",
+   "IpPermissions": [
+    {
+     "FromPort": 5432,
+     "IpProtocol": "tcp",
+     "IpRanges": [{"CidrIp": "10.2.0.0/16"}],
+     "Ipv6Ranges": [],
+     "ToPort": 5432
+    }
+   ],
+   "OwnerId": "000000000000"
+  },
+  {
+   "Description": "synthetic mysql open group (world on 3306)",
+   "GroupId": "sg-0ddd4444dddd44444",
+   "GroupName": "synthetic-mysql-open-sg",
+   "IpPermissions": [
+    {
+     "FromPort": 3306,
+     "IpProtocol": "tcp",
+     "IpRanges": [{"CidrIp": "0.0.0.0/0"}],
+     "Ipv6Ranges": [{"CidrIpv6": "::/0"}],
+     "ToPort": 3306
+    }
+   ],
+   "OwnerId": "000000000000"
+  },
+  {
+   "Description": "synthetic legacy pg group (VPC only)",
+   "GroupId": "sg-0eee5555eeee55555",
+   "GroupName": "synthetic-pg12-sg",
+   "IpPermissions": [
+    {
+     "FromPort": 5432,
+     "IpProtocol": "tcp",
+     "IpRanges": [{"CidrIp": "10.3.0.0/16"}],
+     "Ipv6Ranges": [],
+     "ToPort": 5432
+    }
+   ],
+   "OwnerId": "000000000000"
+  }
+ ]
+}

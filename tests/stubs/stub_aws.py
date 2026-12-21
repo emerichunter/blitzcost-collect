@@ -10,9 +10,10 @@
 #  Behaviour
 #    * Fixture directory: $BLITZCOST_FIXTURE_DIR, containing
 #        rds_describe_db_instances.json, rds_describe_db_clusters.json,
-#        ec2_describe_instances.json, ec2_describe_volumes.json   (RAW API responses,
-#        shape copied from the official API references, WITH the fields a real
-#        response carries and the collector must NOT keep: tags, usernames, endpoints)
+#        ec2_describe_instances.json, ec2_describe_volumes.json,
+#        ec2_describe_security_groups.json   (RAW API responses, shape copied from the
+#        official API references, WITH the fields a real response carries and the
+#        collector must NOT keep: tags, usernames, endpoints)
 #        cloudwatch.spec.json   (series generators, see below)
 #    * Only read-only operations (describe-*, get-*) are served; anything else exits 255.
 #    * `--query` is evaluated with a small JMESPath subset (field access, [] projection,
@@ -275,6 +276,8 @@ def main():
         data = load("ec2_describe_instances.json")
     elif (service, operation) == ("ec2", "describe-volumes"):
         data = load("ec2_describe_volumes.json")
+    elif (service, operation) == ("ec2", "describe-security-groups"):
+        data = load("ec2_describe_security_groups.json")
     elif (service, operation) == ("cloudwatch", "get-metric-statistics"):
         spec_all = load("cloudwatch.spec.json")
         ns, metric = option(clean, "--namespace"), option(clean, "--metric-name")

@@ -1,0 +1,31 @@
+{
+ "_meta": {"family":"os_security","kit":"blitzcost-collect","kit_version":"1.0","tier":"T4","collected_at":"2026-12-19T12:00:00Z","hostname":"synthetic-oltp-host","mode":"self"},
+ "self": {
+  "_present": true,
+  "note": "self-managed vulnerabilities of the LOT-S-OS spec: pg on 0.0.0.0, firewall off, datadir 0755, pg process = root, SELinux disabled, pg_hba.conf 0644, ssh exposed. Reference output of vm_os_security.sh (deterministic with BLITZCOST_NOW).",
+  "listening": [
+   {"address":"0.0.0.0","port":5432,"proto":"tcp","process":"postgres","pid":1234,"source":"ss -tlnp"},
+   {"address":"127.0.0.1","port":3306,"proto":"tcp","process":"mysqld","pid":2210,"source":"ss -tlnp"},
+   {"address":"0.0.0.0","port":22,"proto":"tcp","process":"sshd","pid":900,"source":"ss -tlnp"}
+  ],
+  "firewall": {"active": false, "tools": {
+   "iptables": {"available": true, "rules": 0, "source": "iptables -L -n"},
+   "ufw": {"available": true, "status": "inactive", "source": "ufw status"},
+   "firewalld": {"available": false, "reason": "not installed"},
+   "nft": {"available": true, "rules": 0, "source": "nft list ruleset"}
+  }},
+  "datadir": [{"path":"/var/lib/postgresql/16/main","mode":"0755","owner":"postgres","group":"postgres","source":"stat -c \"%a %U %G\""}],
+  "socket": [{"path":"/var/run/postgresql/.s.PGSQL.5432","mode":"0777","owner":"postgres","group":"postgres","source":"stat -c \"%a %U %G\""}],
+  "processes": [{"pid":1234,"user":"root","comm":"postgres","exe":"/usr/lib/postgresql/16/bin/postgres","source":"ps -o user=,comm= -p; /proc/<pid>/exe"}],
+  "mac": {
+   "selinux": {"present": true, "mode": "Disabled", "source": "getenforce"},
+   "apparmor": {"present": true, "status": "unconfined", "source": "aa-status"}
+  },
+  "configs": [
+   {"path":"/etc/postgresql/16/main/pg_hba.conf","mode":"0644","owner":"postgres","source":"stat -c \"%a %U %G\""},
+   {"path":"/var/lib/postgresql/.pgpass","mode":"0600","owner":"postgres","source":"stat -c \"%a %U %G\""}
+  ],
+  "ssh": {"address":"0.0.0.0","port":22,"process":"sshd","pid":900,"source":"ss -tlnp"}
+ },
+ "managed": {"_present": false, "_reason": "managed fleets are measured by cost_collect.sh --provider aws"}
+}

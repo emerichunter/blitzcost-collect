@@ -188,13 +188,35 @@ collect_aws() {
   info "AWS region=$REGION window=$START .. $END (${DAYS} d, hourly)"
 
   # ---- inventory: RDS instances (whitelisted fields; no tags, no endpoint, no usernames) ----
-  local instances clusters
+  local instances clusters sec_instances sec_groups sg_ids
   instances="$(aws_json rds describe-db-instances --query \
     'DBInstances[].{id: DBInstanceIdentifier, class: DBInstanceClass, engine: Engine, engine_version: EngineVersion, status: DBInstanceStatus, multi_az: MultiAZ, cluster_id: DBClusterIdentifier, storage_type: StorageType, allocated_gb: AllocatedStorage, iops: Iops, storage_throughput: StorageThroughput, engine_lifecycle_support: EngineLifecycleSupport, availability_zone: AvailabilityZone}')" \
     || die "rds:DescribeDBInstances failed (check credentials / region / IAM policy)"
   clusters="$(aws_json rds describe-db-clusters --query \
     'DBClusters[].{id: DBClusterIdentifier, engine: Engine, engine_version: EngineVersion, status: Status, multi_az: MultiAZ, storage_type: StorageType, io_optimized: StorageType == `"aurora-iopt1"`, allocated_gb: AllocatedStorage, iops: Iops, engine_lifecycle_support: EngineLifecycleSupport, members: DBClusterMembers[].DBInstanceIdentifier}')" \
     || die "rds:DescribeDBClusters failed (check credentials / region / IAM policy)"
+
+  # ---- os_security managed part (Bundle S, dehors l'instance, read-only) ----
+  # Whitelist ONLY: publicly_accessible flag, security group ids, db port, sg
+  # ingress cidrs + from/to ports. No tags, no endpoint address, no username,
+  # no parameter values. TLS enforcement is NOT part of describe-db-instances:
+  # the engine marks it NA unless a manual bundle field declares it (R1).
+  sec_instances="$(aws_json rds describe-db-instances --query \
+    'DBInstances[].{id: DBInstanceIdentifier, engine: Engine, port: Endpoint.Port, publicly_accessible: PubliclyAccessible, security_group_ids: VpcSecurityGroups[].VpcSecurityGroupId}')" \
+    || sec_instances=""
+  sec_instances="$(one_line <<< "$sec_instances")"
+  sec_groups=""
+  if [[ -n "$sec_instances" ]]; then
+    sg_ids="$(aws_text rds describe-db-instances --query 'DBInstances[].VpcSecurityGroups[].VpcSecurityGroupId' 2>/dev/null \
+      | tr '\t' '\n' | grep -E '^sg-[0-9a-f]{8,}$' | sort -u | tr '\n' ' ')" || true
+    sg_ids="$(printf '%s' "$sg_ids" | tr -s ' ' | sed -e 's/^ //' -e 's/ $//')"
+    if [[ -n "$sg_ids" ]]; then
+      # shellcheck disable=SC2086
+      sec_groups="$(aws_json ec2 describe-security-groups --group-ids $sg_ids --query \
+        'SecurityGroups[].{group_id: GroupId, rules: IpPermissions[].{from_port: FromPort, to_port: ToPort, cidrs: IpRanges[].CidrIp, ipv6_cidrs: Ipv6Ranges[].CidrIpv6}}' \
+        | one_line)" || sec_groups=""
+    fi
+  fi
 
   {
     printf '{\n"_meta": {"family":"inventory","kit":"blitzcost-collect","kit_version":"%s","tier":"T4","provider":"aws","region":"%s",\n' "$KIT_VERSION" "$REGION"
@@ -256,6 +278,31 @@ collect_aws() {
     warn "CloudWatch metrics could not be collected (cloudwatch:GetMetricStatistics denied?)"
     write_absent "$mfile" metrics "cloudwatch:GetMetricStatistics call failed"
     add_family metrics "metrics_$SCOPE.json" false "cloudwatch:GetMetricStatistics call failed"
+  fi
+
+  # ---- os_security family (Bundle S — managed, dehors l'instance) ----
+  if [[ -n "$sec_instances" ]]; then
+    {
+      printf '{\n'
+      printf ' "_meta": {"family":"os_security","kit":"blitzcost-collect","kit_version":"%s","tier":"T4","provider":"aws","region":"%s","collected_at":"%s","mode":"managed"},\n' "$KIT_VERSION" "$REGION" "$NOW"
+      printf ' "self": {"_present": false, "_reason": "aws mode: no host filesystem measured (run vm_os_security.sh on self-managed hosts)"},\n'
+      printf ' "managed": {\n'
+      printf '  "_present": true,\n'
+      printf '  "whitelist":"rds describe-db-instances: id,engine,port,publicly_accessible,vpc security group ids; ec2 describe-security-groups: group_id, from/to port, ipv4/ipv6 cidrs (read-only)",\n'
+      printf '  "excluded":"tags, endpoint addresses, usernames, passwords, KMS keys, parameter values (R1)",\n'
+      printf '  "note":"TLS enforced is not part of describe-db-instances (R1 keeps parameter values out): the engine reports it NA unless a manual bundle field declares it",\n'
+      printf '  "instances": %s,\n' "$sec_instances"
+      printf '  "security_groups": %s\n' "${sec_groups:-[]}"
+      printf ' }\n}\n'
+    } > "$BUNDLE/os_security.json"
+    add_family os_security os_security.json true
+  else
+    warn "RDS security metadata could not be collected (rds:DescribeDBInstances security projection failed)"
+    write_absent "$BUNDLE/os_security.json" os_security "rds:DescribeDBInstances security projection failed"
+    add_family os_security os_security.json false "rds:DescribeDBInstances security projection failed"
+  fi
+  if [[ -n "$sec_instances" && -z "$sec_groups" ]]; then
+    warn "security group ingress rules not collected (ec2:DescribeSecurityGroups denied or no security group attached)"
   fi
 
   # ---- optional EC2 / EBS families ----
