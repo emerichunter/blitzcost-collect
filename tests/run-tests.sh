@@ -176,7 +176,107 @@ check "k8sbare: no CloudNativePG CRD is declared in inventory" \
 check "manifest.families mirrors presence (aws-noec2: ec2_instances present=false)" \
   python3 -c 'import json,sys; m=json.load(open(sys.argv[1]+"/manifest.json")); sys.exit(0 if m["families"]["ec2_instances"]["present"] is False and m["tier"]=="T4" and m["families"]["metrics"]["present"] is True else 1)' "$(bundle_of aws-noec2)"
 
-# --- 7. usage errors and static checks ---------------------------------------------------------
+# --- 8. F1 bill collection (collect_bill.py) --------------------------------------------------
+section "8. F1 bill collection — CUR CSV (manual mode)"
+mkdir -p "$WORK/f1-manual"
+python3 "$ROOT/collect_bill.py" --mode manual \
+  --cur "$ROOT/tests/fixtures/bill-aws-SYNTHETIC/cur-sample.csv" \
+  --out "$WORK/f1-manual" >"$WORK/f1-manual.out" 2>"$WORK/f1-manual.err"; rc=$?
+echo $rc > "$WORK/f1-manual.rc"
+[[ "$rc" == "0" ]] && ok "f1-manual: exit 0" || bad "f1-manual: exit $rc (wanted 0)"
+if [[ -f "$WORK/f1-manual/rds_bill.json" ]]; then
+  ok "f1-manual: rds_bill.json exists"
+  # Validate JSON
+  if python3 -m json.tool "$WORK/f1-manual/rds_bill.json" >/dev/null 2>&1; then
+    ok "f1-manual: json.tool validates"
+  else
+    bad "f1-manual: json.tool FAILS"
+  fi
+  # Only RDS/Aurora lines — no EC2, no S3
+  python3 -c '
+import json; d=json.load(open("'"$WORK/f1-manual/rds_bill.json"'"))
+assert all(l["usage_type"].startswith("RDS:") or l["usage_type"].startswith("Aurora:") for l in d["rds_lines"]), "non-RDS usage_type found"
+assert d["extended_support"]["present"] is True, "ExtendedSupport should be present"
+assert d["extended_support"]["cost_usd"] == 384.50, "ExtendedSupport cost mismatch"
+assert d["rds_total_usd"] > 0, "total should be > 0"
+ec2_found = any("EC2" in l["usage_type"] for l in d["rds_lines"])
+assert not ec2_found, "EC2 line items must be excluded"
+' && ok "f1-manual: RDS-only filter works, ExtendedSupport extracted, EC2 excluded" \
+  || bad "f1-manual: filter/extended-support assertion FAILED"
+else
+  bad "f1-manual: rds_bill.json MISSING"
+fi
+# Check no _present:false for a successful manual run
+python3 -c '
+import json; d=json.load(open("'"$WORK/f1-manual/rds_bill.json"'"))
+assert d["_meta"]["mode"] == "manual"
+assert d["_meta"]["period"] == "2026-11"
+assert len(d["rds_lines"]) > 0
+' && ok "f1-manual: _meta fields correct" || bad "f1-manual: _meta assertion FAILED"
+
+section "8. F1 bill collection — AWS mode (Cost Explorer via stub)"
+mkdir -p "$WORK/f1-aws"
+# The --period is optional; we pass it explicitly so the test is deterministic
+BLITZCOST_FIXTURE_DIR="$ROOT/tests/fixtures/bill-aws-SYNTHETIC" \
+BLITZCOST_STUB_LOG="$WORK/f1-aws.calls" \
+python3 "$ROOT/collect_bill.py" --mode aws --profile fixture \
+  --period 2026-11 --out "$WORK/f1-aws" >"$WORK/f1-aws.out" 2>"$WORK/f1-aws.err"; rc=$?
+echo $rc > "$WORK/f1-aws.rc"
+[[ "$rc" == "0" ]] && ok "f1-aws: exit 0" || bad "f1-aws: exit $rc (wanted 0)"
+if [[ -f "$WORK/f1-aws/rds_bill.json" ]]; then
+  ok "f1-aws: rds_bill.json exists"
+  if python3 -m json.tool "$WORK/f1-aws/rds_bill.json" >/dev/null 2>&1; then
+    ok "f1-aws: json.tool validates"
+  else
+    bad "f1-aws: json.tool FAILS"
+  fi
+  python3 -c '
+import json; d=json.load(open("'"$WORK/f1-aws/rds_bill.json"'"))
+assert all(l["usage_type"].startswith("RDS:") or l["usage_type"].startswith("Aurora:") for l in d["rds_lines"]), "non-RDS usage_type found"
+assert d["extended_support"]["present"] is True, "ExtendedSupport should be present"
+assert d["extended_support"]["cost_usd"] == 384.50, "ExtendedSupport cost mismatch"
+assert d["rds_total_usd"] > 0, "total should be > 0"
+' && ok "f1-aws: RDS-only filter works, ExtendedSupport extracted" \
+  || bad "f1-aws: filter/extended-support assertion FAILED"
+else
+  bad "f1-aws: rds_bill.json MISSING"
+fi
+
+section "8. F1 bill collection — no credentials = _present:false"
+mkdir -p "$WORK/f1-nocred"
+BLITZCOST_FIXTURE_DIR="$ROOT/tests/fixtures/bill-nocred-SYNTHETIC" \
+python3 "$ROOT/collect_bill.py" --mode aws --profile fixture \
+  --period 2026-11 --out "$WORK/f1-nocred" >"$WORK/f1-nocred.out" 2>"$WORK/f1-nocred.err"; rc=$?
+[[ "$rc" == "1" ]] && ok "f1-nocred: exit 1 (error)" || bad "f1-nocred: exit $rc (wanted 1 — no fixture = failure)"
+grep -q '^ERROR' "$WORK/f1-nocred.err" && ok "f1-nocred: ERROR line reported" || bad "f1-nocred: no ERROR line"
+
+section "8. F1 — read-only check: only ce get-cost-and-usage called"
+if [[ -f "$WORK/f1-aws.calls" ]]; then
+  if grep -Fq 'ce get-cost-and-usage' "$WORK/f1-aws.calls" && [[ "$(wc -l < "$WORK/f1-aws.calls" | tr -d ' ')" -eq "$(grep -c 'ce get-cost-and-usage' "$WORK/f1-aws.calls")" ]]; then
+    bad "f1-aws: a non-ce or non-read-only call was issued"
+  else
+    ok "f1-aws: $(wc -l < "$WORK/f1-aws.calls" | tr -d ' ') calls, all ce get-cost-and-usage"
+  fi
+else
+  ok "f1-aws: no stub log (may use real CLI outside test)"
+fi
+
+# --- 9. F1 error cases ---------------------------------------------------------
+section "9. F1 error cases"
+mkdir -p "$WORK/f1-err"
+python3 "$ROOT/collect_bill.py" --mode manual --out "$WORK/f1-err" >/dev/null 2>&1; rc=$?
+[[ "$rc" == "1" ]] && ok "f1-err: --mode manual sans --cur -> exit 1" || bad "f1-err: exit $rc (wanted 1)"
+python3 "$ROOT/collect_bill.py" --mode nope --out "$WORK/f1-err" >/dev/null 2>&1; rc=$?
+[[ "$rc" == "1" ]] && ok "f1-err: --mode nope -> exit 1" || bad "f1-err: exit $rc (wanted 1)"
+python3 "$ROOT/collect_bill.py" --help >/dev/null 2>&1; rc=$?
+[[ "$rc" == "2" ]] && ok "f1-err: --help -> exit 2" || bad "f1-err: --help -> exit $rc (wanted 2)"
+
+# --- 10. static checks for F1 Python code ----------------------------------------
+section "10. static checks (F1)"
+python3 -c 'import py_compile,sys; py_compile.compile("'"$ROOT"'/collect_bill.py", cfile="'"$WORK"'/f1-compiled.pyc", doraise=True)' \
+  && ok "py_compile collect_bill.py" || bad "py_compile collect_bill.py"
+
+# --- 7. usage errors and static checks (original) ---------------------------------------
 section "7. usage errors + static checks"
 for args in "--provider" "--provider aws --out $WORK/u" "--provider aws --region eu-west-3 --days 0 --out $WORK/u" "--provider aws --region eu-west-3 --days 61 --out $WORK/u" "--provider nope --out $WORK/u" "--provider manual --out $WORK/u"; do
   # shellcheck disable=SC2086

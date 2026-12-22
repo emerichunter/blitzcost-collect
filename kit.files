@@ -1,4 +1,5 @@
 cost_collect.sh
+collect_bill.py
 README.md
 LICENSE
 docs/INVENTORY-FORMAT.md

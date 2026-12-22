@@ -1,0 +1,14 @@
+bill/BillingPeriodStartDate,bill/BillingPeriodEndDate,lineItem/ProductCode,lineItem/UsageType,lineItem/UsageAmount,lineItem/UnblendedCost,lineItem/RegionCode,product/instanceType,product/engine,product/RegionCode,lineItem/ReservationArn,lineItem/SavingsPlanArn
+2026-11-01,2026-11-30,AmazonRDS,RDS:InstanceUsage,730,876.00,eu-west-1,db.r6g.2xlarge,postgresql,eu-west-1,,,
+2026-11-01,2026-11-30,AmazonRDS,RDS:Multi-AZ-Usage,730,1543.21,eu-west-1,db.r6g.2xlarge,postgresql,eu-west-1,arn:aws:rds:eu-west-1:123456789012:reserved-instances:ri-abc123,arn:aws:savingsplan:eu-west-1:123456789012:savings-plan:sp-abc123
+2026-11-01,2026-11-30,AmazonRDS,RDS:ExtendedSupport,730,384.50,eu-west-1,,postgresql,eu-west-1,,,
+2026-11-01,2026-11-30,AmazonRDS,RDS:InstanceUsage,730,450.00,us-east-1,db.m6g.xlarge,postgresql,us-east-1,,,
+2026-11-01,2026-11-30,AmazonRDS,RDS:StorageUsage,730,89.50,eu-west-1,,postgresql,eu-west-1,,,
+2026-11-01,2026-11-30,AmazonRDS,RDS:BackupUsage,730,45.00,eu-west-1,,postgresql,eu-west-1,,,
+2026-11-01,2026-11-30,AmazonAurora,Aurora:StorageUsage,730,120.00,eu-west-1,,aurora-postgresql,eu-west-1,,,
+2026-11-01,2026-11-30,AmazonAurora,Aurora:InstanceUsage,730,780.00,eu-west-1,db.r6g.large,aurora-postgresql,eu-west-1,,,
+2026-11-01,2026-11-30,AmazonEC2,EC2:InstanceUsage,730,350.00,eu-west-1,t3.medium,,eu-west-1,,,
+2026-11-01,2026-11-30,AmazonS3,S3:StorageUsage,730,120.00,eu-west-1,,,,,,
+2026-11-01,2026-11-30,AWSDataTransfer,AWSDataTransfer:DataTransfer-Out-Bytes,100,15.00,eu-west-1,,,,,,
+2026-11-01,2026-11-30,AmazonRDS,RDS:InstanceUsage,730,320.00,eu-west-1,db.t3.large,postgresql,eu-west-1,,,
+2026-11-01,2026-11-30,AmazonRDS,RDS:InstanceUsage,730,0.00,eu-west-1,db.serverless,aurora-postgresql,eu-west-1,,,

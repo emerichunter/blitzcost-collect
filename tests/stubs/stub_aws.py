@@ -260,7 +260,9 @@ def main():
     service, operation = clean[0], clean[1]
     output = option(args, "--output") or "json"
     query = option(clean, "--query")
-    if not (operation.startswith("describe-") or operation.startswith("get-")):
+    if service == "ce" and operation == "get-cost-and-usage":
+        pass  # allow Cost Explorer (read-only)
+    elif not (operation.startswith("describe-") or operation.startswith("get-")):
         print("\nAn error occurred (AccessDenied) when calling the %s operation: stub refuses non read-only calls" % operation, file=sys.stderr)
         return 255
 
@@ -288,6 +290,8 @@ def main():
         spec = spec_all.get(key)
         start, end = parse_time(option(clean, "--start-time")), parse_time(option(clean, "--end-time"))
         data = {"Label": metric, "Datapoints": datapoints(spec, start, end, ext) if spec else []}
+    elif (service, operation) == ("ce", "get-cost-and-usage"):
+        data = load("ce-get-cost-and-usage.json")
     else:
         print("\nAn error occurred (UnrecognizedClientException) when calling %s %s: stub has no fixture" % (service, operation), file=sys.stderr)
         return 255

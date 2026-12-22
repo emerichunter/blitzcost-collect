@@ -1,0 +1,73 @@
+{
+  "ResultsByTime": [
+    {
+      "TimePeriod": {"Start": "2026-11-01", "End": "2026-12-01"},
+      "Total": {},
+      "Groups": [
+        {
+          "Keys": ["Amazon Relational Database Service", "eu-west-1", "RDS:InstanceUsage", "db.r6g.2xlarge"],
+          "Metrics": {
+            "UnblendedCost": {"Amount": "876.00", "Unit": "USD"},
+            "UsageQuantity": {"Amount": "730", "Unit": "Hrs"}
+          }
+        },
+        {
+          "Keys": ["Amazon Relational Database Service", "eu-west-1", "RDS:Multi-AZ-Usage", "db.r6g.2xlarge"],
+          "Metrics": {
+            "UnblendedCost": {"Amount": "1543.21", "Unit": "USD"},
+            "UsageQuantity": {"Amount": "730", "Unit": "Hrs"}
+          }
+        },
+        {
+          "Keys": ["Amazon Relational Database Service", "eu-west-1", "RDS:ExtendedSupport", ""],
+          "Metrics": {
+            "UnblendedCost": {"Amount": "384.50", "Unit": "USD"},
+            "UsageQuantity": {"Amount": "730", "Unit": "Hrs"}
+          }
+        },
+        {
+          "Keys": ["Amazon Relational Database Service", "us-east-1", "RDS:InstanceUsage", "db.m6g.xlarge"],
+          "Metrics": {
+            "UnblendedCost": {"Amount": "450.00", "Unit": "USD"},
+            "UsageQuantity": {"Amount": "730", "Unit": "Hrs"}
+          }
+        },
+        {
+          "Keys": ["Amazon Relational Database Service", "eu-west-1", "RDS:StorageUsage", ""],
+          "Metrics": {
+            "UnblendedCost": {"Amount": "89.50", "Unit": "USD"},
+            "UsageQuantity": {"Amount": "730", "Unit": "Hrs"}
+          }
+        },
+        {
+          "Keys": ["Amazon Relational Database Service", "eu-west-1", "RDS:BackupUsage", ""],
+          "Metrics": {
+            "UnblendedCost": {"Amount": "45.00", "Unit": "USD"},
+            "UsageQuantity": {"Amount": "730", "Unit": "Hrs"}
+          }
+        },
+        {
+          "Keys": ["Amazon Aurora", "eu-west-1", "Aurora:StorageUsage", ""],
+          "Metrics": {
+            "UnblendedCost": {"Amount": "120.00", "Unit": "USD"},
+            "UsageQuantity": {"Amount": "730", "Unit": "Hrs"}
+          }
+        },
+        {
+          "Keys": ["Amazon Aurora", "eu-west-1", "Aurora:InstanceUsage", "db.r6g.large"],
+          "Metrics": {
+            "UnblendedCost": {"Amount": "780.00", "Unit": "USD"},
+            "UsageQuantity": {"Amount": "730", "Unit": "Hrs"}
+          }
+        },
+        {
+          "Keys": ["Amazon Relational Database Service", "eu-west-1", "RDS:InstanceUsage", "db.t3.large"],
+          "Metrics": {
+            "UnblendedCost": {"Amount": "320.00", "Unit": "USD"},
+            "UsageQuantity": {"Amount": "730", "Unit": "Hrs"}
+          }
+        }
+      ]
+    }
+  ]
+}
